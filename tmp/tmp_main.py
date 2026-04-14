@@ -1,0 +1,1 @@
+from myvae.models import test_model
