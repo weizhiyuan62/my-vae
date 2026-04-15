@@ -1,6 +1,7 @@
 import torch
 import torch.nn as nn
 
+
 class VariationalAutoEncoder(torch.nn.Module):
     def __init__(self, input_dim, hidden_dim, latent_dim):
         super(VariationalAutoEncoder, self).__init__()
@@ -27,6 +28,7 @@ class VariationalAutoEncoder(torch.nn.Module):
         z = self.reparameterize(mu, logvar)
         x_recon = self.decoder(z)
         return x_recon, mu, logvar
+
 
 class VAE_Conv(torch.nn.Module):
     def __init__(self, input_dim, hidden_dim, latent_dim):

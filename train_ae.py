@@ -23,7 +23,6 @@ def parse_args():
 
 
 def swanlab_init(kwargs):
-
     swanlab.init(
         project="myvae",
         experiment_name="vae-mnist" + kwargs['time'],
