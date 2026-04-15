@@ -29,6 +29,13 @@ class Decoder(nn.Module):
     
 
 class AutoEncoder(nn.Module):
-    def __init__(self, input_dim, hidden_dim, latent_dim):
-        raise NotImplementedError("AutoEncoder class is not implemented yet.")
-    pass
+    def __init__(self, input_dim:int = 784, hidden_dim:int = 256, latent_dim:int = 64):
+        # TODO: Should be a more complex architecture, but initially we just use a simple one.
+        super(AutoEncoder, self).__init__()
+        self.encoder = Encoder(input_dim, hidden_dim, latent_dim)
+        self.decoder = Decoder(latent_dim, hidden_dim, input_dim)
+    
+    def forward(self, x):
+        z = self.encoder(x)
+        x_recon = self.decoder(z)
+        return x_recon

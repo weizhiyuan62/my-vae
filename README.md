@@ -3,6 +3,7 @@
 
 
 ## Structure (originally advised by GPT)
+```
 ae-vae-from-scratch/
 ├─ README.md
 ├─ pyproject.toml              # 或 requirements.txt
@@ -58,4 +59,11 @@ ae-vae-from-scratch/
 └─ scripts/
    ├─ train_ae.sh
    └─ train_vae.sh
+```
+
+## Install & run
+```zsh
+uv sync
+uv run python train_ae.py --epoch 10      # Autoencoder
+uv run python train_vae.py --epoch 10     # VAE
 ```
